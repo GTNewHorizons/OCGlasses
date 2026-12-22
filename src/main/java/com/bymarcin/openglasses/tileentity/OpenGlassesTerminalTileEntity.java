@@ -10,6 +10,8 @@ import net.minecraft.network.play.client.C01PacketChatMessage;
 import net.minecraft.util.ChatComponentText;
 import net.minecraftforge.event.ServerChatEvent;
 
+import org.apache.commons.lang3.StringUtils;
+
 import com.bymarcin.openglasses.OpenGlasses;
 import com.bymarcin.openglasses.integration.computronics.ComputronicsHelper;
 import com.bymarcin.openglasses.item.OpenGlassesItem;
@@ -166,7 +168,8 @@ public class OpenGlassesTerminalTileEntity extends TileEntityEnvironment impleme
     @Optional.Method(modid = "computronics")
     public Object[] sendChatAs(Context context, Arguments args) {
         String playerName = args.checkString(0);
-        String message = args.checkString(1);
+        // Same normalization as NetHandlerPlayServer#processChatMessage
+        String message = StringUtils.normalizeSpace(args.checkString(1));
 
         EntityPlayerMP p = ServerSurface.instance.getBindPlayerByName(getTerminalUUID(), playerName);
         if (p == null) return new Object[] { false, "Failed to find the player." };
